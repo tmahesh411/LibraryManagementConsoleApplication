@@ -4,12 +4,13 @@ public class StudentUser extends LibraryUser {
         super(userId, userName, "Student");
     }
 
-    @Override
+    // Override the parrent class method for display user details 
+    //call parrenmt class using super keword
     public void displayUserDetails() {
         super.displayUserDetails();
     }
 
-    @Override
+    
     public double calculateFine(int lateDays) {
         if (lateDays > 0) {
             return lateDays * 5;

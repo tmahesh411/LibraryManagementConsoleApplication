@@ -1,4 +1,4 @@
-import java.util.Scanner;
+import java.util.*;
 
 public class TestLibrary {
 
@@ -12,9 +12,9 @@ public class TestLibrary {
 
         while (ch != 13) {
             System.out.println();
-            System.out.println("==============================");
-            System.out.println("  LIBRARY MANAGEMENT SYSTEM");
-            System.out.println("==============================");
+            System.out.println("====================================");
+            System.out.println("     LIBRARY MANAGEMENT SYSTEM");
+            System.out.println("====================================");
             System.out.println("1. Add New Book");
             System.out.println("2. Register New Student");
             System.out.println("3. Display All Books");
@@ -32,6 +32,8 @@ public class TestLibrary {
             ch = sc.nextInt();
 
             switch (ch) {
+
+                // Collect book details and create book object and add to the library 
                 case 1:
                     System.out.print("Book Id: ");
                     int bId = sc.nextInt();
@@ -51,6 +53,7 @@ public class TestLibrary {
                     lib.addBook(b);
                     break;
 
+                // Create Student Object 
                 case 2:
                     System.out.print("Student Id: ");
                     int sId = sc.nextInt();
@@ -76,7 +79,7 @@ public class TestLibrary {
                 case 4:
                     lib.displayAllStudents();
                     break;
-
+                // search book using its ID 
                 case 5:
                     System.out.print("Enter Book Id: ");
                     int findBid = sc.nextInt();
@@ -93,7 +96,8 @@ public class TestLibrary {
                         System.out.println("Book not found.");
                     }
                     break;
-
+                
+                
                 case 6:
                     System.out.print("Enter Student Id: ");
                     int findSid = sc.nextInt();
@@ -249,12 +253,21 @@ public class TestLibrary {
                 case 12:
                     System.out.print("Enter Current Day: ");
                     int curDay = sc.nextInt();
+
                     int c12 = 0;
                     for (int i = 0; i < records.length; i++) {
+
+                        //check the record exists and book has been not return 
                         if (records[i] != null && records[i].isReturnStatus() == false) {
+                            
+                            // calculate overdue days 
                             int late = curDay - records[i].getDueDate();
                             if (late > 0) {
+
+                                //create a studentuser object ref by the LibraryUser class (Polymorphism)
                                 LibraryUser lu = new StudentUser(records[i].getStudentId(), "Student");
+                                
+                                // Calculate fine usin overriden calculateFine method
                                 double fine = lu.calculateFine(late);
                                 System.out.println("Issue Id: " + records[i].getIssueId()
                                         + "  Student Id: " + records[i].getStudentId()
