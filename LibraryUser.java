@@ -1,4 +1,5 @@
 public class LibraryUser {
+
     private int userId;
     private String userName;
     private String userType;
@@ -10,7 +11,7 @@ public class LibraryUser {
     }
 
     public void displayUserDetails() {
-        System.out.println("User ID: " + userId);
+        System.out.println("User Id: " + userId);
         System.out.println("User Name: " + userName);
         System.out.println("User Type: " + userType);
     }

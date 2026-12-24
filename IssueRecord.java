@@ -1,4 +1,5 @@
 public class IssueRecord {
+
     private int issueId;
     private int studentId;
     private int bookId;
@@ -29,36 +30,40 @@ public class IssueRecord {
         return returnStatus;
     }
 
-    public boolean checkAvailability(Book book) {
-        return book != null && book.getAvailableQuantity() >= 0;
+    public boolean checkAvailability(Book b) {
+        if (b != null && b.getAvailableQuantity() > 0) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
-    public IssueRecord issueBook(int issueId, Student student, Book book, int issueDate, int dueDate) {
-        if (student == null) {
-            System.out.println("Student is not registered.");
+    public IssueRecord issueBook(int id, Student s, Book b, int issDay, int dDay) {
+        if (s == null) {
+            System.out.println("Student not found. Please register first.");
             return null;
         }
 
-        if (!checkAvailability(book)) {
-            System.out.println("Book is not available (quantity is 0).");
+        if (checkAvailability(b) == false) {
+            System.out.println("Book is out of stock.");
             return null;
         }
 
-        this.issueId = issueId;
-        this.studentId = student.getStudentId();
-        this.bookId = book.getBookId();
-        this.issueDate = issueDate;
-        this.dueDate = dueDate;
-        this.returnStatus = true;
+        issueId = id;
+        studentId = s.getStudentId();
+        bookId = b.getBookId();
+        issueDate = issDay;
+        dueDate = dDay;
+        returnStatus = false;
 
-        book.updateQuantity(-1);
-        System.out.println("Book issued successfully. Issue ID: " + issueId);
+        b.updateQuantity(-1);
+        System.out.println("Book issued! Issue ID is: " + issueId);
         return this;
     }
 
-    public void returnBook(Student student, Book book, LibraryUser user, int returnDay) {
-        if (returnStatus) {
-            System.out.println("This book has already been returned.");
+    public void returnBook(Student s, Book b, LibraryUser user, int returnDay) {
+        if (returnStatus == true) {
+            System.out.println("Already returned!");
             return;
         }
 
@@ -68,13 +73,17 @@ public class IssueRecord {
         }
 
         double totalFine = user.calculateFine(lateDays);
-        double finePerDay = (lateDays > 0) ? (totalFine / lateDays) : 0;
+        double finePerDay = 0;
+        if (lateDays > 0) {
+            finePerDay = totalFine / lateDays;
+        }
 
-        book.updateQuantity(1);
-        this.returnStatus = false;
+        b.updateQuantity(1);
+        returnStatus = true;
 
-        System.out.println("Student Name: " + student.getStudentName());
-        System.out.println("Book Name: " + book.getBookName());
+        System.out.println("----- Return Details -----");
+        System.out.println("Student Name: " + s.getStudentName());
+        System.out.println("Book Name: " + b.getBookName());
         System.out.println("Issue Day: " + issueDate);
         System.out.println("Due Day: " + dueDate);
         System.out.println("Return Day: " + returnDay);
@@ -84,11 +93,15 @@ public class IssueRecord {
     }
 
     public void displayIssueDetails() {
-        System.out.println("Issue ID: " + issueId);
-        System.out.println("Student ID: " + studentId);
-        System.out.println("Book ID: " + bookId);
+        System.out.println("Issue Id: " + issueId);
+        System.out.println("Student Id: " + studentId);
+        System.out.println("Book Id: " + bookId);
         System.out.println("Issue Day: " + issueDate);
         System.out.println("Due Day: " + dueDate);
-        System.out.println("Return Status: " + (returnStatus ? "Returned" : "Issued"));
+        if (returnStatus == true) {
+            System.out.println("Status: Returned");
+        } else {
+            System.out.println("Status: Not Returned");
+        }
     }
 }

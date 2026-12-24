@@ -1,4 +1,5 @@
 public class Book {
+
     private int bookId;
     private String bookName;
     private String authorName;
@@ -8,6 +9,7 @@ public class Book {
 
     public Book() {
     }
+
     public Book(int bookId, String bookName, String authorName, String publisherName, double price, int availableQuantity) {
         this.bookId = bookId;
         this.bookName = bookName;
@@ -17,7 +19,7 @@ public class Book {
         this.availableQuantity = availableQuantity;
     }
 
-       // Getters
+    // getters
     public int getBookId() {
         return bookId;
     }
@@ -42,7 +44,7 @@ public class Book {
         return availableQuantity;
     }
 
-    // Setters
+    // setters
     public void setBookId(int bookId) {
         this.bookId = bookId;
     }
@@ -67,16 +69,29 @@ public class Book {
         this.availableQuantity = availableQuantity;
     }
 
-    public void displayBookDetails() {
-        System.out.println("Book ID: " + bookId);
-        System.out.println("Book Name: " + bookName);
-        System.out.println("Author Name: " + authorName);
-        System.out.println("Publisher Name: " + publisherName);
-        System.out.println("Price: " + price);
-        System.out.println("Available Quantity: " + availableQuantity);
+    public void setBookDetails(int id, String name, String author, String pub, double p, int qty) {
+        bookId = id;
+        bookName = name;
+        authorName = author;
+        publisherName = pub;
+        price = p;
+        availableQuantity = qty;
     }
 
-    public void updateQuantity(int change) {
-        this.availableQuantity = this.availableQuantity - change;
+    public Book getBookDetails() {
+        return this;
+    }
+
+    public void displayBookDetails() {
+        System.out.println("Book Id: " + bookId);
+        System.out.println("Book Name: " + bookName);
+        System.out.println("Author: " + authorName);
+        System.out.println("Publisher: " + publisherName);
+        System.out.println("Price: Rs." + price);
+        System.out.println("Available Qty: " + availableQuantity);
+    }
+
+    public void updateQuantity(int q) {
+        availableQuantity = availableQuantity + q;
     }
 }

@@ -1,15 +1,18 @@
 import java.util.Scanner;
 
 public class TestLibrary {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        Library library = new Library("College Library", 50, 50);
-        IssueRecord[] issueRecords = new IssueRecord[50];
-        int nextIssueId = 1;
-        int choice;
 
-        do {
-            System.out.println("\n==============================");
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        Library lib = new Library("College Library", 50, 50);
+        IssueRecord[] records = new IssueRecord[50];
+        int issueIdCount = 1;
+        int ch = 0;
+
+        while (ch != 13) {
+            System.out.println();
+            System.out.println("==============================");
             System.out.println("  LIBRARY MANAGEMENT SYSTEM");
             System.out.println("==============================");
             System.out.println("1. Add New Book");
@@ -26,120 +29,123 @@ public class TestLibrary {
             System.out.println("12. Display Fine Details");
             System.out.println("13. Exit");
             System.out.print("Enter Your Choice: ");
+            ch = sc.nextInt();
 
-            choice = sc.nextInt();
-
-            switch (choice) {
+            switch (ch) {
                 case 1:
-                    System.out.print("Enter Book ID: ");
-                    int bookId = sc.nextInt();
-                    System.out.print("Enter Book Name: ");
-                    String bookName = sc.nextLine();
-                    System.out.print("Enter Author Name: ");
-                    String authorName = sc.nextLine();
-                    System.out.print("Enter Publisher Name: ");
-                    String publisherName = sc.nextLine();
-                    System.out.print("Enter Price: ");
+                    System.out.print("Book Id: ");
+                    int bId = sc.nextInt();
+                    sc.nextLine();
+                    System.out.print("Book Name: ");
+                    String bName = sc.nextLine();
+                    System.out.print("Author Name: ");
+                    String aName = sc.nextLine();
+                    System.out.print("Publisher Name: ");
+                    String pName = sc.nextLine();
+                    System.out.print("Price: ");
                     double price = sc.nextDouble();
-                    System.out.print("Enter Available Quantity: ");
-                    int quantity = sc.nextInt();
+                    System.out.print("Quantity: ");
+                    int qty = sc.nextInt();
 
-                    Book book = new Book(bookId, bookName, authorName, publisherName, price, quantity);
-                    library.addBook(book);
+                    Book b = new Book(bId, bName, aName, pName, price, qty);
+                    lib.addBook(b);
                     break;
 
                 case 2:
-                    System.out.print("Enter Student ID: ");
-                    int studentId = sc.nextInt();
+                    System.out.print("Student Id: ");
+                    int sId = sc.nextInt();
                     sc.nextLine();
-                    System.out.print("Enter Student Name: ");
-                    String studentName = sc.nextLine();
-                    System.out.print("Enter Branch: ");
-                    String branch = sc.nextLine();
-                    System.out.print("Enter Year: ");
-                    int year = sc.nextInt();
+                    System.out.print("Student Name: ");
+                    String sName = sc.nextLine();
+                    System.out.print("Branch: ");
+                    String br = sc.nextLine();
+                    System.out.print("Year: ");
+                    int yr = sc.nextInt();
                     sc.nextLine();
-                    System.out.print("Enter Mobile Number: ");
-                    String mobile = sc.nextLine();
+                    System.out.print("Mobile Number: ");
+                    String mob = sc.nextLine();
 
-                    Student student = new Student(studentId, studentName, branch, year, mobile);
-                    library.addStudent(student);
+                    Student s = new Student(sId, sName, br, yr, mob);
+                    lib.addStudent(s);
                     break;
 
                 case 3:
-                    library.displayAllBooks();
+                    lib.displayAllBooks();
                     break;
 
                 case 4:
-                    library.displayAllStudents();
+                    lib.displayAllStudents();
                     break;
 
                 case 5:
-                    System.out.print("Enter Book ID to Search: ");
-                    int searchBookId = sc.nextInt();
-                    boolean bookFound = false;
-                    for (Book b : library.getBooks()) {
-                        if (b != null && b.getBookId() == searchBookId) {
-                            b.displayBookDetails();
-                            bookFound = true;
+                    System.out.print("Enter Book Id: ");
+                    int findBid = sc.nextInt();
+                    Book[] allBooks = lib.getBooks();
+                    int foundB = 0;
+                    for (int i = 0; i < allBooks.length; i++) {
+                        if (allBooks[i] != null && allBooks[i].getBookId() == findBid) {
+                            allBooks[i].displayBookDetails();
+                            foundB = 1;
                             break;
                         }
                     }
-                    if (!bookFound) {
+                    if (foundB == 0) {
                         System.out.println("Book not found.");
                     }
                     break;
 
                 case 6:
-                    System.out.print("Enter Student ID to Search: ");
-                    int searchStudentId = sc.nextInt();
-                    boolean studentFound = false;
-                    for (Student s : library.getStudents()) {
-                        if (s != null && s.getStudentId() == searchStudentId) {
-                            s.displayStudentDetails();
-                            studentFound = true;
+                    System.out.print("Enter Student Id: ");
+                    int findSid = sc.nextInt();
+                    Student[] allStud = lib.getStudents();
+                    int foundS = 0;
+                    for (int i = 0; i < allStud.length; i++) {
+                        if (allStud[i] != null && allStud[i].getStudentId() == findSid) {
+                            allStud[i].displayStudentDetails();
+                            foundS = 1;
                             break;
                         }
                     }
-                    if (!studentFound) {
+                    if (foundS == 0) {
                         System.out.println("Student not found.");
                     }
                     break;
 
                 case 7:
-                    System.out.print("Enter Student ID: ");
-                    int issueStudentId = sc.nextInt();
-                    System.out.print("Enter Book ID: ");
-                    int issueBookId = sc.nextInt();
+                    System.out.print("Enter Student Id: ");
+                    int issSid = sc.nextInt();
+                    System.out.print("Enter Book Id: ");
+                    int issBid = sc.nextInt();
                     System.out.print("Enter Issue Day: ");
-                    int issueDay = sc.nextInt();
+                    int issDay = sc.nextInt();
                     System.out.print("Enter Due Day: ");
                     int dueDay = sc.nextInt();
 
-                    Student selectedStudent = null;
-                    for (Student s : library.getStudents()) {
-                        if (s != null && s.getStudentId() == issueStudentId) {
-                            selectedStudent = s;
+                    Student selS = null;
+                    Student[] sList = lib.getStudents();
+                    for (int i = 0; i < sList.length; i++) {
+                        if (sList[i] != null && sList[i].getStudentId() == issSid) {
+                            selS = sList[i];
                             break;
                         }
                     }
 
-                    Book selectedBook = null;
-                    for (Book b : library.getBooks()) {
-                        if (b != null && b.getBookId() == issueBookId) {
-                            selectedBook = b;
+                    Book selB = null;
+                    Book[] bList = lib.getBooks();
+                    for (int i = 0; i < bList.length; i++) {
+                        if (bList[i] != null && bList[i].getBookId() == issBid) {
+                            selB = bList[i];
                             break;
                         }
                     }
 
-                    IssueRecord newRecord = new IssueRecord();
-                    IssueRecord issued = newRecord.issueBook(nextIssueId, selectedStudent, selectedBook, issueDay, dueDay);
-
-                    if (issued != null) {
-                        for (int i = 0; i < issueRecords.length; i++) {
-                            if (issueRecords[i] == null) {
-                                issueRecords[i] = issued;
-                                nextIssueId++;
+                    IssueRecord ir = new IssueRecord();
+                    IssueRecord saved = ir.issueBook(issueIdCount, selS, selB, issDay, dueDay);
+                    if (saved != null) {
+                        for (int i = 0; i < records.length; i++) {
+                            if (records[i] == null) {
+                                records[i] = saved;
+                                issueIdCount++;
                                 break;
                             }
                         }
@@ -147,125 +153,130 @@ public class TestLibrary {
                     break;
 
                 case 8:
-                    System.out.print("Enter Issue ID to Return: ");
-                    int returnIssueId = sc.nextInt();
-                    IssueRecord recordToReturn = null;
-                    for (IssueRecord r : issueRecords) {
-                        if (r != null && r.getIssueId() == returnIssueId) {
-                            recordToReturn = r;
+                    System.out.print("Enter Issue Id: ");
+                    int retId = sc.nextInt();
+                    IssueRecord retRec = null;
+                    for (int i = 0; i < records.length; i++) {
+                        if (records[i] != null && records[i].getIssueId() == retId) {
+                            retRec = records[i];
                             break;
                         }
                     }
 
-                    if (recordToReturn == null) {
+                    if (retRec == null) {
                         System.out.println("Issue record not found.");
                         break;
                     }
 
                     System.out.print("Enter Return Day: ");
-                    int returnDay = sc.nextInt();
-                    System.out.print("User Type (1. Student, 2. Faculty): ");
-                    int userTypeChoice = sc.nextInt();
+                    int retDay = sc.nextInt();
+                    System.out.print("User Type (1-Student, 2-Faculty): ");
+                    int uType = sc.nextInt();
 
-                    Student returnStudent = null;
-                    for (Student s : library.getStudents()) {
-                        if (s != null && s.getStudentId() == recordToReturn.getStudentId()) {
-                            returnStudent = s;
+                    Student retS = null;
+                    Student[] stArr = lib.getStudents();
+                    for (int i = 0; i < stArr.length; i++) {
+                        if (stArr[i] != null && stArr[i].getStudentId() == retRec.getStudentId()) {
+                            retS = stArr[i];
                             break;
                         }
                     }
 
-                    Book returnBook = null;
-                    for (Book b : library.getBooks()) {
-                        if (b != null && b.getBookId() == recordToReturn.getBookId()) {
-                            returnBook = b;
+                    Book retB = null;
+                    Book[] bkArr = lib.getBooks();
+                    for (int i = 0; i < bkArr.length; i++) {
+                        if (bkArr[i] != null && bkArr[i].getBookId() == retRec.getBookId()) {
+                            retB = bkArr[i];
                             break;
                         }
                     }
 
                     LibraryUser user;
-                    if (userTypeChoice == 2) {
-                        user = new FacultyUser(returnStudent.getStudentId(), returnStudent.getStudentName());
+                    if (uType == 2) {
+                        user = new FacultyUser(retS.getStudentId(), retS.getStudentName());
                     } else {
-                        user = new StudentUser(returnStudent.getStudentId(), returnStudent.getStudentName());
+                        user = new StudentUser(retS.getStudentId(), retS.getStudentName());
                     }
 
-                    recordToReturn.returnBook(returnStudent, returnBook, user, returnDay);
+                    retRec.returnBook(retS, retB, user, retDay);
                     break;
 
                 case 9:
-                    boolean anyIssued = false;
-                    for (IssueRecord r : issueRecords) {
-                        if (r != null) {
-                            r.displayIssueDetails();
-                            System.out.println();
-                            anyIssued = true;
+                    int c9 = 0;
+                    for (int i = 0; i < records.length; i++) {
+                        if (records[i] != null) {
+                            System.out.println("--------------------");
+                            records[i].displayIssueDetails();
+                            c9++;
                         }
                     }
-                    if (!anyIssued) {
-                        System.out.println("No issue records found.");
+                    if (c9 == 0) {
+                        System.out.println("No books issued yet.");
                     }
                     break;
 
                 case 10:
-                    boolean anyAvailable = false;
-                    for (Book b : library.getBooks()) {
-                        if (b != null && b.getAvailableQuantity() > 0) {
-                            b.displayBookDetails();
-                            System.out.println();
-                            anyAvailable = true;
+                    Book[] availBooks = lib.getBooks();
+                    int c10 = 0;
+                    for (int i = 0; i < availBooks.length; i++) {
+                        if (availBooks[i] != null && availBooks[i].getAvailableQuantity() > 0) {
+                            System.out.println("--------------------");
+                            availBooks[i].displayBookDetails();
+                            c10++;
                         }
                     }
-                    if (!anyAvailable) {
-                        System.out.println("No available books right now.");
+                    if (c10 == 0) {
+                        System.out.println("No books available.");
                     }
                     break;
 
                 case 11:
-                    System.out.print("Enter Student ID: ");
-                    int filterStudentId = sc.nextInt();
-                    boolean studentHasIssued = false;
-                    for (IssueRecord r : issueRecords) {
-                        if (r != null && r.getStudentId() == filterStudentId) {
-                            r.displayIssueDetails();
-                            System.out.println();
-                            studentHasIssued = true;
+                    System.out.print("Enter Student Id: ");
+                    int stId = sc.nextInt();
+                    int c11 = 0;
+                    for (int i = 0; i < records.length; i++) {
+                        if (records[i] != null && records[i].getStudentId() == stId) {
+                            System.out.println("--------------------");
+                            records[i].displayIssueDetails();
+                            c11++;
                         }
                     }
-                    if (!studentHasIssued) {
-                        System.out.println("No issued books found for this student.");
+                    if (c11 == 0) {
+                        System.out.println("No issued books for this student.");
                     }
                     break;
 
                 case 12:
                     System.out.print("Enter Current Day: ");
-                    int currentDay = sc.nextInt();
-                    boolean anyFine = false;
-                    for (IssueRecord r : issueRecords) {
-                        if (r != null && !r.isReturnStatus()) {
-                            int lateDays = currentDay - r.getDueDate();
-                            if (lateDays > 0) {
-                                LibraryUser studentUser = new StudentUser(r.getStudentId(), "Student");
-                                double pendingFine = studentUser.calculateFine(lateDays);
-                                System.out.println("Issue ID: " + r.getIssueId() + " | Student ID: " + r.getStudentId()
-                                        + " | Late Days: " + lateDays + " | Pending Fine: Rs." + pendingFine);
-                                anyFine = true;
+                    int curDay = sc.nextInt();
+                    int c12 = 0;
+                    for (int i = 0; i < records.length; i++) {
+                        if (records[i] != null && records[i].isReturnStatus() == false) {
+                            int late = curDay - records[i].getDueDate();
+                            if (late > 0) {
+                                LibraryUser lu = new StudentUser(records[i].getStudentId(), "Student");
+                                double fine = lu.calculateFine(late);
+                                System.out.println("Issue Id: " + records[i].getIssueId()
+                                        + "  Student Id: " + records[i].getStudentId()
+                                        + "  Late Days: " + late
+                                        + "  Fine: Rs." + fine);
+                                c12++;
                             }
                         }
                     }
-                    if (!anyFine) {
-                        System.out.println("No pending fines.");
+                    if (c12 == 0) {
+                        System.out.println("No pending fine.");
                     }
                     break;
 
                 case 13:
-                    System.out.println("Exiting Library Management System. Goodbye!");
+                    System.out.println("Thank you! Exiting...");
                     break;
 
                 default:
-                    System.out.println("Invalid choice. Please enter a number from 1 to 13.");
+                    System.out.println("Wrong choice! Please enter 1 to 13.");
             }
-        } while (choice != 13);
+        }
 
         sc.close();
     }

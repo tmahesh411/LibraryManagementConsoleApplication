@@ -13,7 +13,8 @@ public class FacultyUser extends LibraryUser {
     public double calculateFine(int lateDays) {
         if (lateDays > 0) {
             return lateDays * 2;
+        } else {
+            return 0;
         }
-        return 0;
     }
 }
